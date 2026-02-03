@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-up</title>
+</head>
+<body><center>
+    <h1> Sign-up</h1>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">Username:</label>
+        <input type="text" name="un" required><br>
+
+        <label for="">Email:</label>
+        <input type="email" name="em"><br>
+        
+        <label for="">Password:</label>
+        <input type="password" name="pw1" required><br>
+
+        <label for="">Confirm Password</label>
+        <input type="password" name="pw2" required><br>
+        
+        <label for=""></label>
+        <input type="submit" value="Sign-up"><br>
+    </form>
+    <h2><a href="{% url 'log_in' %}">Log-In</a></h2>
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</center>
+</body>
+</html>

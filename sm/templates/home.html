@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+</head>
+<body>
+
+    <button><a href="{% url 'log_out' %}">Log-Out</a></button>
+    <button><a href="{% url 'create_post' %}">Create Post</a></button>
+    <button><a href="{% url 'dashboard' %}">Dashboard</a></button>
+
+    {% for post in posts %}
+    <div>
+        <h2>{{ post.title }}</h2>
+        <p>Category: {{ post.category.name }}</p>
+        <p><strong>Created by:</strong> {{ post.username.username }}</p>
+        <img src="{{ post.content.url }}" alt="Post Image" width="200px">
+        
+        <p><a href="{% url 'view_post' post.id %}">View Post & Comments</a></p>
+        <form method="POST" action="{% url 'add_comment' post.id %}">
+            {% csrf_token %}
+            <input type="text" name="comment" placeholder="Write a comment..." required>
+            <button type="submit">Comment</button>
+        </form>
+        {% for comment in post.comment_set.all %}
+            <p><strong>{{ comment.user.username }}:</strong> {{ comment.comment }}</p>
+            {% if comment.user == request.user %}
+                <form method="POST" action="{% url 'delete_comment' comment.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            {% endif %}
+        {% empty %}
+            <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+    {% empty %}
+    <p>No posts available.</p>
+    {% endfor %}
+</body>
+</html>
